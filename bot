@@ -1,0 +1,28 @@
+import telebot
+
+bot = telebot.TeleBot('7330450184:AAEjDKSG4s07agweWdAIB2m9CfIOoA54g20')
+
+@bot.message_handler(commands=['help'])
+def send_help(message):
+        bot.reply_to(message,'/start,/steklo,/batareyki,/plastik')
+
+@bot.message_handler(commands=['start'])
+def send_message(message):
+        bot.reply_to(message, 'Прив бро зырь поеснялку по жизни')
+        with open('images/i.jpg', 'rb') as f:
+                bot.send_photo(message.chat.id, f)
+        
+@bot.message_handler(commands=['steklo'])
+def send_steklo(message):
+        bot.reply_to(message, 'Подготовить стекло к утилизации')
+
+@bot.message_handler(commands=['batareyki'])
+def send_batareyki(message):
+        bot.reply_to(message, 'Контейнеры для сбора батареек')
+
+@bot.message_handler(commands=['plastik'])
+def send_plastik(message):
+        with open('images/g.jpg', 'rb') as f:
+                bot.send_photo(message.chat.id, f)
+        
+bot.polling()
